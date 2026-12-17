@@ -40,3 +40,16 @@ def test_deployed_handler(monkeypatch):
     response = handler(event, None)
     assert response['headers']['Access-Control-Allow-Origin'] == origin
     assert len(json.loads(response['body'])['assignments']) == 396
+
+def test_public_limits():
+    import pytest
+    from handler import validate_request
+    data = sample()
+    validate_request(data)
+    data['guests'][0]['avoid'] = ['2'] * 1001
+    with pytest.raises(ValueError):
+        validate_request(data)
+    data = sample()
+    data['tables'][0]['capacity'] = 1000000000
+    with pytest.raises(ValueError):
+        validate_request(data)

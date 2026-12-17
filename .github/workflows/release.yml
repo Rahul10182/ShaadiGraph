@@ -1,0 +1,35 @@
+name: Mumbai release
+on:
+  workflow_dispatch:
+    inputs:
+      phase:
+        type: choice
+        options: [deploy, bootstrap]
+        required: true
+permissions:
+  contents: read
+  id-token: write
+concurrency: shaadigraph-release
+jobs:
+  release:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      AWS_REGION: ap-south-1
+      REST_ID: ${{ vars.REST_ID }}
+      APP_ID: ${{ vars.APP_ID }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: arn:aws:iam::717279714450:role/ShaadiGraphDeploy
+          aws-region: ap-south-1
+          role-duration-seconds: 900
+          retry-max-attempts: 3
+      - if: inputs.phase == 'bootstrap'
+        run: bash ops/bootstrap.sh
+      - if: inputs.phase == 'deploy'
+        run: bash ops/release.sh
