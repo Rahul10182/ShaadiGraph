@@ -1,0 +1,46 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: ShaadiGraph demo seating API
+Parameters:
+  WebOrigin:
+    Type: String
+    AllowedPattern: 'https://[a-zA-Z0-9.-]+'
+    Description: Exact Amplify HTTPS origin without trailing slash
+Resources:
+  SeatingApi:
+    Type: AWS::Serverless::Api
+    Properties:
+      StageName: demo
+      Cors:
+        AllowMethods: "'POST,OPTIONS'"
+        AllowHeaders: "'Content-Type'"
+        AllowOrigin: !Sub "'${WebOrigin}'"
+      MethodSettings:
+        - ResourcePath: '/*'
+          HttpMethod: '*'
+          ThrottlingRateLimit: 1
+          ThrottlingBurstLimit: 2
+  Solver:
+    Type: AWS::Serverless::Function
+    Metadata:
+      DockerContext: ./backend
+      Dockerfile: Dockerfile
+      DockerTag: py312
+    Properties:
+      PackageType: Image
+      Architectures: [x86_64]
+      MemorySize: 2048
+      Timeout: 25
+      Environment:
+        Variables:
+          WEB_ORIGIN: !Ref WebOrigin
+      Events:
+        Solve:
+          Type: Api
+          Properties:
+            RestApiId: !Ref SeatingApi
+            Path: /api/solve
+            Method: post
+Outputs:
+  ApiBase:
+    Value: !Sub 'https://${SeatingApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}/demo'

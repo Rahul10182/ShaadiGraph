@@ -1,0 +1,68 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Solver",
+      "type": "shell",
+      "command": ".venv/bin/python backend/handler.py",
+      "problemMatcher": []
+    },
+    {
+      "label": "Dashboard",
+      "type": "shell",
+      "command": "npm --prefix frontend run dev",
+      "problemMatcher": []
+    },
+    {
+      "label": "Start ShaadiGraph",
+      "dependsOn": [
+        "Solver",
+        "Dashboard"
+      ],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "GitHub sign in",
+      "type": "shell",
+      "command": "gh auth login --hostname github.com --git-protocol https --web && gh auth status",
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "AWS sign in",
+      "type": "shell",
+      "command": "aws login --profile shaadigraph --region ap-south-1 && aws sts get-caller-identity --profile shaadigraph --region ap-south-1",
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Check connections",
+      "type": "shell",
+      "command": "gh auth status && aws sts get-caller-identity --profile shaadigraph --region ap-south-1",
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Test ShaadiGraph",
+      "type": "shell",
+      "command": ".venv/bin/python -m pytest backend && npm --prefix frontend run build",
+      "problemMatcher": [],
+      "presentation": {
+        "focus": true,
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
