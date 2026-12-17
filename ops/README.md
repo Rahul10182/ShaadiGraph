@@ -1,5 +1,11 @@
 # Mumbai deployment
 
+The live demo is already provisioned. Use phase deploy for future releases. Do not run init or bootstrap again. Verify the live app from the repository root with
+
+```sh
+python3 ops/smoke.py https://main.d383l3a6vhjj71.amplifyapp.com https://rx1d6jwr72.execute-api.ap-south-1.amazonaws.com/demo
+```
+
 This release path is independent of the optional SAM example. Do not run both. It uses the private repository's immutable OIDC subject on main. No access keys are stored in GitHub. The two IAM roles are separate so the solver cannot publish code.
 
 1. After account owner approval, run roles.py init from the repository root using the designated setup profile. This is a one-time operation. Inspect partial results before retrying a failure.

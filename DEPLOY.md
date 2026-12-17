@@ -1,3 +1,5 @@
+> The live Mumbai deployment uses [GitHub OIDC releases](ops/README.md). The SAM example below is an alternative. Do not deploy a duplicate stack.
+
 # ShaadiGraph deployment
 
 The local demo works without AWS. These files prepare an optional cloud demo. No workflow deploys automatically.

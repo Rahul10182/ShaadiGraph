@@ -2,6 +2,12 @@
 
 Plan a 400-seat winter wedding with a late family RSVP. The included chart uses fictional guests. Choose **Confirm all & preview** to see the minimal three moves, then accept or discard. Search by name or select a numbered table. Export before resetting, importing or reloading. Exported seating lists omit rule data.
 
+## Live demo
+
+[Open ShaadiGraph](https://main.d383l3a6vhjj71.amplifyapp.com). Use fictional data only. The public demo sends guest lists to the Mumbai API for processing. It does not require sign-in.
+
+Amplify serves the frontend. API Gateway routes POST requests to a Lambda container built with OR-Tools and AWS Lambda Powertools. GitHub Actions publishes releases using short-lived role credentials.
+
 ## Local setup
 
 Use Python 3.12 and Node.js with npm. From the project root on macOS run once on a fresh checkout
@@ -27,6 +33,6 @@ React and Vite proxy POST /api/solve to port 8787. A local Python adapter create
 
 Import [this CSV format](frontend/public/template.csv). Use unique IDs, 1 or 0 flags and pipe-separated IDs for exclusions. A shared together_id requires co-seating. Family membership is a preference. Pending guests confirm as a batch. Import replaces the current chart on success.
 
-The local server is for development only. There is no persistence, user authentication or deployed AWS infrastructure. No cloud credentials are needed.
+The local server is for development only. Local development needs no AWS credentials. There is no database or user authentication.
 
-See [deployment and account setup](DEPLOY.md) for the optional AWS demo.
+See [release instructions](ops/README.md) for the deployed demo.
