@@ -10,4 +10,4 @@ options={
  'responses':{'default':{'statusCode':'200','responseParameters':{'method.response.header.'+k:"'"+v+"'" for k,v in headers.items()}}}}}
 post={'responses':{'200':{'description':'Seating result'}},integration:{'type':'aws_proxy','httpMethod':'POST','uri':uri}}
 print(json.dumps({'swagger':'2.0','info':{'title':'ShaadiGraph','version':'1.0'},
- 'paths':{'/api/solve':{'post':post,'options':options}}}))
+ 'paths':{path:{'post':post,'options':options} for path in ('/api/solve','/api/guests')}}))

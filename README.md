@@ -36,3 +36,9 @@ Import [this CSV format](frontend/public/template.csv). Use unique IDs, 1 or 0 f
 The local server is for development only. Local development needs no AWS credentials. There is no database or user authentication.
 
 See [release instructions](ops/README.md) for the deployed demo.
+
+## Guest management
+
+Select **Manage guests** to search by name, guest ID or family ID and filter by RSVP, access or warmth. Select a guest at a table to edit them directly. The directory supports 500 invitations with at most 400 seated. Preview each addition, edit or removal before accepting it. Seat-apart rules use comma-separated guest IDs in the editor and pipe-separated IDs in CSV. Removing a guest clears references to that ID. Click a table to inspect guests, or highlight warm, accessible or open tables.
+
+POST /api/guests takes the same plan as /api/solve plus a change object. Use action add with guest, update with id and guest, or remove with id. Powertools routes both requests to Lambda. Successful edits return the revised list and assignments together. The browser holds the accepted state. No guest database is used.

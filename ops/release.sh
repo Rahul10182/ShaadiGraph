@@ -22,6 +22,9 @@ fi
 if ! aws lambda get-policy --function-name "$name" --query Policy --output text | grep -q ShaadiGraphApi; then
   aws lambda add-permission --function-name "$name" --statement-id ShaadiGraphApi --principal apigateway.amazonaws.com --action lambda:InvokeFunction --source-arn "arn:aws:execute-api:ap-south-1:$account:$REST_ID/demo/POST/api/solve"
 fi
+if ! aws lambda get-policy --function-name "$name" --query Policy --output text | grep -q ShaadiGraphGuests; then
+  aws lambda add-permission --function-name "$name" --statement-id ShaadiGraphGuests --principal apigateway.amazonaws.com --action lambda:InvokeFunction --source-arn "arn:aws:execute-api:ap-south-1:$account:$REST_ID/demo/POST/api/guests"
+fi
 python3 ops/api.py "$origin" > /tmp/api.json
 aws apigateway put-rest-api --rest-api-id "$REST_ID" --mode overwrite --body fileb:///tmp/api.json
 aws apigateway create-deployment --rest-api-id "$REST_ID" --stage-name demo

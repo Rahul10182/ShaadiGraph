@@ -12,8 +12,8 @@ def validate_request(data):
     guests, tables = data['guests'], data['tables']
     if not isinstance(guests, list) or not isinstance(tables, list):
         raise ValueError('Expected lists of guests and tables.')
-    if len(guests) > 400 or not 1 <= len(tables) <= 40:
-        raise ValueError('This venue supports up to 400 guests and 40 tables.')
+    if len(guests) > 500 or not 1 <= len(tables) <= 40:
+        raise ValueError('This venue supports 500 invitations, 400 seats and 40 tables.')
     if not isinstance(data.get('previousAssignments', {}), dict):
         raise ValueError('Invalid previous assignments.')
     for t in tables:
@@ -24,6 +24,8 @@ def validate_request(data):
     for g in guests:
         if not all(isinstance(g[k], str) and len(g[k]) <= 128 for k in ('id','name','family','group')):
             raise ValueError('Invalid guest name, ID or group.')
+        if not g['name'].strip() or not g['id'].strip():
+            raise ValueError('Guest name and ID cannot be blank.')
         if not all(type(g[k]) is bool for k in ('access','warm','confirmed')):
             raise ValueError('Invalid guest flags.')
         if not isinstance(g['avoid'], list) or not all(isinstance(i, str) for i in g['avoid']):
@@ -32,17 +34,51 @@ def validate_request(data):
         raise ValueError('Use at most 1,000 exclusions.')
 
 
+def edit_guests(data):
+    change = data['change']
+    guests = data['guests']
+    action = change['action']
+    if action == 'add':
+        guests.append(change['guest'])
+        return
+    target = change['id']
+    if not any(g['id'] == target for g in guests):
+        raise ValueError('Guest no longer exists.')
+    if action == 'remove':
+        data['guests'] = [g for g in guests if g['id'] != target]
+        for g in data['guests']:
+            g['avoid'] = [i for i in g['avoid'] if i != target]
+    elif action == 'update' and change['guest']['id'] == target:
+        data['guests'] = [change['guest'] if g['id'] == target else g for g in guests]
+    else:
+        raise ValueError('Invalid guest change.')
+
+
+@app.post('/api/guests')
+def edit():
+    return optimize(editing=True)
+
+
 @app.post('/api/solve')
-def optimize():
+def optimize(editing=False):
     try:
         if len(app.current_event.body or '') > 256000:
             raise ValueError('Maximum request size is 256 KB.')
         data = app.current_event.json_body
         validate_request(data)
+        if editing:
+            edit_guests(data)
+            validate_request(data)
         result = solve(data)
+        if 'assignments' in result:
+            prev = data.get('previousAssignments', {})
+            result['movedGuestIds'] = [i for i,t in result['assignments'].items()
+                                       if i in prev and prev[i] != t]
+            if editing:
+                result['guests'] = data['guests']
     except (KeyError, TypeError, ValueError) as e:
         return {'status': 'invalid', 'issues': [str(e)]}
-    log.info('Seating result', status=result['status'], elapsed=result.get('elapsedMs'))
+    log.info('Seating result', editing=editing, guests=len(data['guests']), status=result['status'], elapsed=result.get('elapsedMs'))
     return result
 
 

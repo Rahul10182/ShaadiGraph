@@ -53,3 +53,29 @@ def test_public_limits():
     data['tables'][0]['capacity'] = 1000000000
     with pytest.raises(ValueError):
         validate_request(data)
+
+def guest_request(change):
+    from handler import handler
+    data=sample()
+    data['change']=change
+    event=dict(httpMethod='POST',path='/api/guests',headers={},requestContext={'stage':'demo'},
+               body=json.dumps(data),isBase64Encoded=False)
+    return json.loads(handler(event,None)['body'])
+
+def test_add_guest():
+    guest=dict(sample()['guests'][5],id='401',name='Test')
+    result=guest_request(dict(action='add',guest=guest))
+    assert len(result['assignments'])==397 and len(result['guests'])==401
+    assert not result['movedGuestIds']
+
+def test_edit_and_remove():
+    guest=dict(sample()['guests'][0],confirmed=False)
+    result=guest_request(dict(action='update',id='1',guest=guest))
+    assert '1' not in result['assignments']
+    result=guest_request(dict(action='remove',id='10'))
+    assert '10' not in result['assignments'] and not result['guests'][0]['avoid']
+
+def test_edit_rejection():
+    guest=dict(sample()['guests'][0],avoid=['2'])
+    assert guest_request(dict(action='update',id='1',guest=guest))['status']=='infeasible'
+    assert guest_request(dict(action='add',guest=guest))['status']=='invalid'
