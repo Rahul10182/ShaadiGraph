@@ -9,7 +9,7 @@ domain=$(aws amplify get-app --app-id "$APP_ID" --query app.defaultDomain --outp
 origin=https://main.$domain
 export VITE_API_BASE=https://$REST_ID.execute-api.ap-south-1.amazonaws.com/demo
 aws ecr get-login-password | docker login --username AWS --password-stdin "$registry"
-docker build -t "$image" backend
+docker build --provenance=false --platform linux/amd64 -t "$image" backend
 docker run --rm --entrypoint python "$image" -c 'import handler'
 docker push "$image"
 if aws lambda get-function-configuration --function-name "$name" --query State; then
