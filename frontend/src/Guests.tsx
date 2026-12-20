@@ -1,3 +1,4 @@
+/** @jsxImportSource ./locale */
 import { useEffect, useState, useRef } from "react";
 import {
   X,
@@ -16,6 +17,8 @@ export type Guest = {
   family: string;
   access: boolean;
   warm: boolean;
+  priority?: "normal" | "high" | "required";
+  avoidDraft?: boolean;
   avoid: string[];
 };
 export type Change = {
@@ -24,6 +27,7 @@ export type Change = {
   guest: Guest;
 };
 type Props = {
+  resolutions?: React.ReactNode;
   guests: Guest[];
   chart: Record<string, string>;
   initial?: Guest;
@@ -34,6 +38,7 @@ type Props = {
   clear: () => void;
 };
 export function Guests({
+  resolutions,
   guests,
   chart,
   initial,
@@ -106,6 +111,7 @@ export function Guests({
       </div>
       {guest ? (
         <form
+          onChange={clear}
           onSubmit={(e) => {
             e.preventDefault();
             save({
@@ -190,27 +196,54 @@ export function Guests({
                     .map((g) => g.name + " (#" + g.id + ")")
                     .join(", ")}
                 </p>
-                {(["confirmed", "access", "warm"] as const).map((k, i) => (
-                  <label className="check" key={k}>
-                    <input
-                      type="checkbox"
-                      checked={guest[k]}
-                      onChange={(e) =>
-                        edit({ ...guest, [k]: e.target.checked })
+                <label>
+                  Winter warmth
+                  <select
+                    value={guest.warm ? (guest.priority ?? "normal") : "none"}
+                    onChange={(e) => {
+                      const v = e.target.value;
+                      edit({
+                        ...guest,
+                        warm: v !== "none",
+                        priority:
+                          v === "high" || v === "required" ? v : "normal",
+                      });
+                    }}
+                  >
+                    <option value="none">No preference</option>
+                    <option value="normal">Standard</option>
+                    <option value="high">High · 4× priority</option>
+                    <option value="required">Required · warm zone only</option>
+                  </select>
+                </label>
+                <p className="muted">
+                  Use high priority for guests who request extra warmth,
+                  including older relatives.
+                </p>
+                {(["confirmed", "access", "avoidDraft"] as const).map(
+                  (k, i) => (
+                    <label className="check" key={k}>
+                      <input
+                        type="checkbox"
+                        checked={!!guest[k]}
+                        onChange={(e) =>
+                          edit({ ...guest, [k]: e.target.checked })
+                        }
+                      />
+                      {
+                        [
+                          "RSVP confirmed",
+                          "Requires wheelchair access",
+                          "Must avoid draughts",
+                        ][i]
                       }
-                    />
-                    {
-                      [
-                        "RSVP confirmed",
-                        "Requires wheelchair access",
-                        "Prefers a warm table",
-                      ][i]
-                    }
-                  </label>
-                ))}
+                    </label>
+                  ),
+                )}
               </>
             )}
             {error && <p role="alert">{error}</p>}
+            {resolutions}
             <div className="row controls">
               {existing && (
                 <button
@@ -285,7 +318,8 @@ export function Guests({
         </>
       )}
       <p className="muted">
-        Demo only · Use fictional names. Changes last until you reload.
+        Demo only · Use fictional names. Use Saved plans to keep changes on this
+        device.
       </p>
     </dialog>
   );

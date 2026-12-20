@@ -12,14 +12,16 @@ def validate_request(data):
     guests, tables = data['guests'], data['tables']
     if not isinstance(guests, list) or not isinstance(tables, list):
         raise ValueError('Expected lists of guests and tables.')
-    if len(guests) > 500 or not 1 <= len(tables) <= 40:
-        raise ValueError('This venue supports 500 invitations, 400 seats and 40 tables.')
+    if len(guests) > 500 or not 1 <= len(tables) <= 100:
+        raise ValueError('This venue supports 500 invitations and 100 tables.')
     if not isinstance(data.get('previousAssignments', {}), dict):
         raise ValueError('Invalid previous assignments.')
     for t in tables:
+        if type(t.get('locked', False)) is not bool:
+            raise ValueError('Invalid table lock.')
         if not isinstance(t['id'], str) or t['zone'] not in ('Warm', 'Indoor', 'Draught'):
             raise ValueError('Invalid table ID or zone.')
-        if not all(type(t[k]) is int for k in ('capacity','slots')) or not 0 <= t['slots'] <= t['capacity'] <= 10:
+        if not all(type(t[k]) is int for k in ('capacity','slots')) or not 0 <= t['slots'] <= t['capacity'] <= 50:
             raise ValueError('Invalid table capacity.')
     for g in guests:
         if not all(isinstance(g[k], str) and len(g[k]) <= 128 for k in ('id','name','family','group')):
@@ -28,6 +30,10 @@ def validate_request(data):
             raise ValueError('Guest name and ID cannot be blank.')
         if not all(type(g[k]) is bool for k in ('access','warm','confirmed')):
             raise ValueError('Invalid guest flags.')
+        if g.get('priority', 'normal') not in ('normal','high','required') or type(g.get('avoidDraft', False)) is not bool:
+            raise ValueError('Invalid winter preferences.')
+        if not g['warm'] and g.get('priority', 'normal') != 'normal':
+            raise ValueError('Warmth priority requires a warmth request.')
         if not isinstance(g['avoid'], list) or not all(isinstance(i, str) for i in g['avoid']):
             raise ValueError('Invalid exclusions.')
     if sum(len(g['avoid']) for g in guests) > 1000:
@@ -70,6 +76,9 @@ def optimize(editing=False):
             edit_guests(data)
             validate_request(data)
         result = solve(data)
+        if result['status'] == 'infeasible':
+            from resolutions import options
+            result['options'] = options(data)
         if 'assignments' in result:
             prev = data.get('previousAssignments', {})
             result['movedGuestIds'] = [i for i,t in result['assignments'].items()
@@ -91,7 +100,22 @@ def handler(event, context):
 
 class Local(BaseHTTPRequestHandler):
     def do_POST(self):
+        if int(self.headers['Content-Length'])>310000:return self.send_error(413)
         body = self.rfile.read(int(self.headers['Content-Length'])).decode()
+        if self.path=='/api/portal':
+            import portal,json
+            if self.headers.get_content_type()!='application/json':return self.send_error(415)
+            try:
+                result=portal.local(json.loads(body))
+                self.send_response(200)
+            except (ValueError,KeyError,TypeError,AttributeError) as exc:
+                result={'error':str(exc) if isinstance(exc,ValueError) else 'Invalid request'}
+                self.send_response(400)
+            self.send_header('Content-Type','application/json')
+            self.send_header('Cache-Control','no-store')
+            self.end_headers()
+            self.wfile.write(json.dumps(result).encode())
+            return
         response = handler(dict(httpMethod='POST', path=self.path, headers={},
                                 requestContext={'stage':'local'}, body=body, isBase64Encoded=False), None)
         self.send_response(response['statusCode'])

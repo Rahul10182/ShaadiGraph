@@ -1,0 +1,569 @@
+@media screen {
+  .judgeHead {
+    padding: 10px 3%;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+  .judgeBar {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    order: -1;
+    flex: 1;
+    position: relative;
+    flex-wrap: wrap;
+  }
+  .judgeBar h2 {
+    margin-right: auto;
+  }
+  .judgeHead button {
+    font-size: 13px;
+    min-height: 38px;
+    padding: 8px 12px;
+  }
+  .judgeHead .storage,
+  .judgeHead .fileActions:not(.visibleActions),
+  .judgeHead .homeLink svg {
+    display: none;
+  }
+  .judgeHead .fileToggle {
+    display: flex;
+  }
+  .judgeHead .fileActions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  .judgeBar button[aria-pressed="true"],
+  .judgeBar button:first-of-type {
+    background: #671c3b;
+    color: white;
+  }
+  .keyHelp {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 80;
+    background: white;
+    border: 1px solid #ead4bf;
+    padding: 18px;
+    line-height: 1.7;
+    box-shadow: 0 12px 24px #42112124;
+    border-radius: 14px;
+  }
+  body:has(.presenting)
+    :is(
+      .utility,
+      .judgeHead .homeLink,
+      .judgeHead .fileActions,
+      .judgeHead .fileToggle
+    ) {
+    display: none;
+  }
+  .eventStudio.showcase {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(338px, 31%);
+    align-items: start;
+    gap: 12px 18px;
+    width: 94%;
+    max-width: 1430px;
+    margin: 14px auto 40px;
+  }
+  .showcase > * {
+    grid-column: 1/-1;
+    min-width: 0;
+    order: 8;
+  }
+  .showcase .layout {
+    display: contents;
+  }
+  .showcase .layout > section {
+    grid-column: 1;
+    grid-row: 2;
+    min-width: 0;
+    padding: 14px;
+  }
+  .showcase .layout aside {
+    grid-column: 1/-1;
+    order: 6;
+    max-height: none;
+    width: 100%;
+    position: static;
+  }
+  .showcase .judgeColumn {
+    grid-column: 2;
+    grid-row: 2;
+    margin: 0;
+    align-self: start;
+  }
+  .showcase .stats {
+    grid-row: 1;
+    margin: 0;
+    gap: 12px;
+  }
+  .showcase .stats article {
+    padding: 10px 14px;
+  }
+  .showcase .stats article div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex: 1;
+    gap: 6px;
+  }
+  .showcase .stats strong {
+    font-size: 20px;
+    white-space: nowrap;
+  }
+  .showcase .stats article svg {
+    width: 34px;
+    height: 34px;
+    padding: 7px;
+  }
+  .showcase .review,
+  .showcase .issue {
+    margin: 0;
+    padding: 14px;
+    overflow-wrap: anywhere;
+  }
+  .showcase .issue {
+    border-left: 5px solid #b53731;
+  }
+  .showcase .review .row small,
+  .showcase .compare > b,
+  .showcase .solving,
+  .showcase .dragtip,
+  .showcase .studioNav > b,
+  .showcase .title > div:first-child {
+    display: none;
+  }
+  .showcase .review .compare {
+    padding: 0;
+    border: 0;
+    margin: 0 0 10px;
+    order: -1;
+  }
+  .showcase .review {
+    display: flex;
+    flex-direction: column;
+  }
+  .showcase .compare .filters,
+  .showcase .review .actions {
+    width: 100%;
+    display: flex;
+  }
+  .showcase .compare button,
+  .showcase .review .actions button {
+    flex: 1;
+  }
+  .showcase .review .row {
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .showcase .review .row h2 {
+    font-size: 19px;
+  }
+  .showcase .changeToggle {
+    border: none;
+    color: #762549;
+    padding: 6px;
+  }
+  .showcase .review .diffList {
+    grid-template-columns: 1fr;
+  }
+  .showcase .studioNav {
+    order: 1;
+    margin: 0;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .showcase .title {
+    order: 2;
+    padding: 0;
+    background: none;
+    border: 0;
+    justify-content: center;
+  }
+  .showcase .assistant {
+    order: 3;
+  }
+  .showcase .invites {
+    order: 5;
+  }
+  .showcase .checks {
+    order: 4;
+  }
+  .showcase .layout > section > .row {
+    margin: 0;
+    gap: 8px;
+  }
+  .showcase .layout .row h2 {
+    font-size: 21px;
+  }
+  .showcase .layout .filters {
+    margin: 8px 0;
+  }
+  .showcase .layout .filters button,
+  .showcase .heatToggle {
+    padding: 6px 10px;
+    font-size: 12px;
+  }
+  .showcase .floor {
+    display: flex;
+    flex-direction: column;
+  }
+  .showcase .maptools {
+    order: 2;
+    margin: 6px 0 0;
+    justify-content: center;
+  }
+  .showcase .hall {
+    padding-bottom: 5px;
+  }
+  .showcase .hall .stage {
+    padding: 6px;
+    letter-spacing: 1px;
+  }
+  .showcase .grid {
+    margin: 10px 0;
+    gap: 6px 2%;
+  }
+  .showcase .floor:not(.expanded) .grid svg:first-child {
+    max-width: clamp(48px, 9vh, 88px);
+  }
+  .showcase .grid .changed {
+    outline: 2px solid #127562;
+    background-color: #d7f1e4;
+  }
+  .coldFlag {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #9a3c12;
+    color: white;
+    font-weight: bold;
+    border-radius: 50%;
+    width: 18px;
+    line-height: 18px;
+  }
+  .showcase .demoStory {
+    padding: 16px 18px;
+    background: linear-gradient(120deg, #48132b, #7a2444);
+  }
+  .showcase .demoStory small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+  }
+  .showcase .demoStory h2 {
+    font-size: 23px;
+  }
+  .showcase .demoStory p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+  .showcase .demoStory progress {
+    width: 100%;
+    accent-color: #ffce86;
+  }
+  .challengeList {
+    padding: 10px;
+    display: grid;
+    gap: 6px;
+  }
+  .challengeList button {
+    padding: 9px 10px;
+    justify-content: start;
+    text-align: left;
+    gap: 12px;
+    line-height: 1.3;
+  }
+  .challengeList button:hover {
+    border-color: #8c5266;
+  }
+  .challengeList button span:before {
+    content: attr(data-number);
+    display: block;
+    text-align: center;
+    background: #f8e8d7;
+    border-radius: 50%;
+    width: 28px;
+    line-height: 28px;
+    color: #662042;
+  }
+  .challengeList small {
+    display: block;
+    letter-spacing: 0;
+    color: #68585a;
+    font-size: 12px;
+    font-weight: 400;
+    margin-top: 2px;
+  }
+  .challengeList button:first-child:enabled {
+    background: #fff1d8;
+    border-color: #dfb877;
+  }
+  .showcase .demoRules {
+    padding: 10px 14px;
+    gap: 5px;
+    border-top: 1px solid #eadbca;
+  }
+  .showcase .demoRules button {
+    font-size: 12px;
+    min-height: 32px;
+    gap: 5px;
+    padding: 5px;
+  }
+  .showcase .demoRules button:has(b) {
+    justify-content: start;
+    flex: 1 1 100%;
+    border: 0;
+    background: transparent;
+  }
+  .showcase .demoRules button b {
+    margin-left: auto;
+  }
+  .demoRules .safe,
+  .demoRules .risk {
+    display: block;
+    width: 100%;
+    font-size: 13px;
+    padding: 5px;
+    color: #19614b;
+  }
+  .demoRules .risk {
+    color: #913911;
+    background: #fff0dd;
+  }
+  .tourText .actions {
+    margin-top: 14px;
+  }
+  .showcase .impact {
+    text-align: center;
+    background: #e9f5eb;
+    color: #1d5c43;
+    padding: 10px;
+    animation: judgeReveal 0.45s ease-out;
+  }
+  .showcase .impact strong {
+    color: inherit;
+    font-size: 32px;
+  }
+  .showcase .demoResults {
+    background: none;
+    border: none;
+    justify-content: center;
+    padding: 6px 0 0;
+    font-size: 13px;
+    gap: 3px;
+    flex-direction: column;
+  }
+  .showcase.comparing .demoRules button:has(b) {
+    display: none;
+  }
+  .showcase .demoStory progress {
+    margin-top: 12px;
+  }
+  .showcase .layout > section .heatControls {
+    order: 3;
+  }
+  .showcase .layout > section {
+    display: flex;
+    flex-direction: column;
+  }
+  @keyframes judgeReveal {
+    from {
+      opacity: 0.25;
+      transform: translateY(6px);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .showcase * {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+  @media (max-width: 1050px) {
+    .judgeBar {
+      flex-basis: 100%;
+    }
+    .judgeHead .homeLink,
+    .judgeHead .fileToggle {
+      flex: 1;
+    }
+    .showcase .stats article div {
+      display: block;
+    }
+    .showcase .stats article {
+      padding: 8px;
+    }
+  }
+  @media (max-width: 950px) {
+    .eventStudio.showcase {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .showcase > *,
+    .showcase .layout > section {
+      width: 100%;
+    }
+    .showcase .stats {
+      order: -5;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 6px;
+    }
+    .showcase .stats article div {
+      display: flex;
+      font-size: 12px;
+    }
+    .showcase .stats strong {
+      font-size: 16px;
+    }
+    .showcase .stats svg {
+      display: none;
+    }
+    .showcase .layout > section {
+      order: -4;
+      padding: 10px;
+    }
+    .showcase .judgeColumn {
+      order: -3;
+    }
+    .showcase .review,
+    .showcase .issue {
+      order: -2;
+    }
+    .showcase .layout .row h2 {
+      font-size: 18px;
+    }
+    .showcase .layout .legend {
+      font-size: 11px;
+    }
+    .showcase .grid,
+    .showcase .thermal .grid {
+      grid-template-columns: repeat(8, minmax(40px, 1fr));
+      gap: 3px;
+    }
+    .showcase .hall {
+      min-width: 373px;
+    }
+    .showcase .grid button {
+      min-width: 40px;
+    }
+    .showcase .maptools button {
+      min-height: 34px;
+    }
+    .judgeBar h2 {
+      width: 100%;
+      font-size: 19px;
+    }
+    .judgeHead button {
+      font-size: 12px;
+      padding: 8px;
+    }
+    .judgeBar {
+      gap: 4px;
+    }
+    .showcase .layout > section > .filters {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow: auto;
+    }
+    .showcase .layout > section > .filters button {
+      flex: none;
+    }
+    .showcase .demoRules button,
+    .challengeList button {
+      min-height: 44px;
+    }
+  }
+}
+@media print {
+  .judgeBar,
+  .impact {
+    display: none;
+  }
+}
+@media screen and (min-width: 951px) {
+  .eventStudio.showcase {
+    grid-template-rows: auto auto;
+  }
+  .showcase .judgeColumn {
+    scroll-margin-top: 10px;
+  }
+  .showcase.comparing .floor:not(.expanded) .grid svg:first-child {
+    max-width: clamp(44px, 8vh, 80px);
+  }
+}
+@media screen {
+  .showcase .impact p {
+    margin: 6px 0 0;
+    font-weight: 600;
+  }
+  .retention {
+    height: 5px;
+    width: 78%;
+    background: #b7d9c7;
+    margin: 9px auto 0;
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .retention i {
+    display: block;
+    height: 100%;
+    background: #257453;
+    transform-origin: left;
+    animation: fillSeats 0.75s ease-out;
+  }
+  @keyframes fillSeats {
+    from {
+      transform: scaleX(0);
+    }
+  }
+  .showcase .demoStory progress {
+    display: block;
+  }
+  .showcase .demoResults span {
+    display: block;
+    width: 100%;
+    font-size: 12px;
+  }
+  .showcase .demoRules .risk {
+    justify-content: center;
+  }
+  .showcase .review .changeToggle {
+    padding: 10px;
+  }
+  @media (min-width: 951px) {
+    .showcase .layout aside {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px 18px;
+    }
+    .showcase .layout aside > :not(.guestLine) {
+      grid-column: 1/-1;
+    }
+  }
+}
+
+@media screen {
+  .showcase .demoGuide {
+    margin: 0;
+  }
+  .showcase .judgeColumn > :is(.review, .issue) {
+    margin: 10px 0 0;
+  }
+  .showcase .judgeColumn {
+    min-width: 0;
+  }
+  .showcase.comparing .review .row span {
+    line-height: 1.4;
+  }
+  @media (max-width: 950px) {
+    .showcase .judgeColumn .demoStory {
+      padding: 12px;
+    }
+    .showcase .judgeColumn .demoGuide {
+      width: 100%;
+    }
+  }
+}

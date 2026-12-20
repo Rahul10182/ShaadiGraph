@@ -1,0 +1,321 @@
+@media screen {
+  body {
+    margin: 0;
+    background:
+      radial-gradient(ellipse at top right, #f6dfc5, transparent 48rem), #faf6ef;
+  }
+  header {
+    border-top: 4px solid #641c38;
+    background: #fffcf7;
+  }
+  header,
+  .title,
+  .actions,
+  .row {
+    flex-wrap: wrap;
+  }
+  .title {
+    padding: 24px 28px;
+    border: 1px solid #ead6b9;
+    border-radius: 20px;
+    background:
+      radial-gradient(
+        circle at 29% 150%,
+        transparent 98px,
+        #c18a4025 99px 101px,
+        transparent 102px 122px,
+        #c18a401f 123px 126px,
+        transparent 127px
+      ),
+      linear-gradient(110deg, #fffdf8, #f8e6cf);
+  }
+  .title small {
+    color: #854925;
+  }
+  .title h1 {
+    margin-top: 5px;
+  }
+  .stats article,
+  .panel,
+  .strategies,
+  .scenarios {
+    box-shadow: 0 5px 18px #56351c09;
+    border-radius: 16px;
+  }
+  .stats article {
+    border-bottom: 3px solid #deb677;
+  }
+  .stats article:nth-child(even) {
+    border-bottom-color: #7a344d;
+  }
+  .insights {
+    display: grid;
+    grid-template-columns: auto 1fr 1fr;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 26px;
+    border-radius: 18px;
+    color: #fff7e7;
+    background: linear-gradient(120deg, #481629, #7a2945);
+    margin-bottom: 16px;
+  }
+  .insights small {
+    color: #ffdda4;
+  }
+  .insights summary {
+    cursor: pointer;
+    margin-top: 8px;
+  }
+  .ring,
+  .ring strong {
+    display: grid;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+  }
+  .ring strong {
+    width: 82px;
+    height: 82px;
+    background: #541c32;
+    color: white;
+  }
+  .zones button {
+    padding: 4px 0;
+    color: white;
+    border: none;
+    background: transparent;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 64px 1fr 72px;
+    text-align: left;
+    font-size: 13px;
+  }
+  .zones button:hover {
+    color: #ffd591;
+  }
+  .zones span,
+  .zones i {
+    height: 7px;
+    background: #ffffff26;
+    border-radius: 10px;
+    display: block;
+  }
+  .zones i {
+    background: #f0bf76;
+  }
+  .zones button:last-child i {
+    background: #a1d7e0;
+  }
+  .zones button:nth-child(3) i {
+    background: #efdfc7;
+  }
+  .scenarios {
+    background: #fffdfa;
+    padding: 14px 18px;
+    margin: 12px 0;
+    border: 1px solid #ebddce;
+  }
+  .scenarios .actions {
+    justify-content: space-between;
+  }
+  .scenarios input {
+    width: auto;
+    accent-color: #76243c;
+  }
+  .scenarios summary {
+    cursor: pointer;
+    color: #76243c;
+  }
+  .scenarios details button {
+    margin: 6px 0;
+  }
+  .strategyCards {
+    margin-top: 14px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
+    gap: 10px;
+  }
+  .strategyCards button {
+    display: block;
+    text-align: left;
+    padding: 14px;
+    line-height: 1.7;
+  }
+  .strategyCards strong,
+  .strategyCards span {
+    display: block;
+    font-size: 17px;
+  }
+  .strategyCards span {
+    color: #256053;
+    font: 600 12px "DM Sans";
+    margin-top: 8px;
+  }
+  .maptools {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin: 10px 0;
+  }
+  .maptools button {
+    padding: 7px;
+  }
+  .viewport {
+    overflow: auto;
+    max-height: 76vh;
+    border-radius: 12px;
+    overscroll-behavior: contain;
+  }
+  .floor.expanded {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    background: #fcf8f2;
+    padding: 1vh 3vw;
+    overflow: auto;
+  }
+  .expanded .viewport {
+    max-height: 88vh;
+    max-width: 1300px;
+    margin: auto;
+  }
+  .dragtip {
+    color: #735647;
+    font-size: 13px;
+  }
+  .guestLine[draggable="true"],
+  .guestLine[draggable="true"] .person {
+    cursor: grab;
+  }
+  .guestLine[draggable="true"]:hover {
+    background: #fff2da;
+    border-radius: 10px;
+  }
+  .grid button[data-drop] {
+    opacity: 1;
+    outline: 2px solid #258065;
+    background: #d9f5e6 !important;
+  }
+  .grid button[data-drop="blocked"] {
+    outline-color: #a62a35;
+    background: #ffe1e2 !important;
+  }
+  .grid button[data-drop="candidate"]:hover {
+    outline-width: 4px;
+  }
+  .traveller {
+    position: absolute;
+    left: -16px;
+    top: -16px;
+    width: 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    background: #611833;
+    color: #fff4dd;
+    box-shadow: 0 2px 12px #45142255;
+    border: 2px solid #f1cb87;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 4;
+    font-weight: bold;
+    font-size: 11px;
+  }
+}
+@media screen and (max-width: 760px) {
+  .insights {
+    grid-template-columns: auto 1fr;
+    gap: 14px;
+    padding: 16px;
+  }
+  .zones {
+    grid-column: 1/-1;
+  }
+  .title {
+    padding: 16px;
+  }
+  .layout > * {
+    min-width: 0;
+  }
+  .scenarios .actions {
+    align-items: start;
+  }
+}
+.grid button[data-drop] * {
+  pointer-events: none;
+}
+.assistant {
+  background: #fffdfa;
+  border: 1px solid #d4ae75;
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 14px 0;
+}
+.assistant summary,
+.assistant form,
+.prompts {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.assistant summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: #671b38;
+  font-size: 17px;
+}
+.assistant summary span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #754d32;
+}
+.assistant summary:after {
+  content: "+";
+  margin-left: auto;
+}
+.assistant[open] summary:after {
+  content: "−";
+}
+.assistant form {
+  margin: 12px 0;
+}
+.assistant input {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid #dcc9b7;
+  background: white;
+}
+.prompts button {
+  font-size: 12px;
+  padding: 7px 10px;
+  background: #f7eee2;
+  border-radius: 16px;
+}
+.assistant [role="log"] {
+  max-height: 260px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.assistant [role="log"] > div > div {
+  margin: 14px 0 6px auto;
+  padding: 9px 13px;
+  background: #68233f;
+  color: white;
+  border-radius: 14px 14px 0 14px;
+  width: fit-content;
+  max-width: 88%;
+}
+.assistant [role="log"] p {
+  margin: 6px 0;
+  padding: 10px 14px;
+  background: #f6f0e7;
+  line-height: 1.6;
+  border-radius: 12px;
+  width: fit-content;
+  max-width: 92%;
+}

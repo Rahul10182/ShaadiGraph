@@ -1,4 +1,4 @@
-guest_id,name,family_id,confirmed,needs_access,prefers_warm,together_id,avoid_ids
-1,Ria Bose,B,1,1,1,B,3
-2,Sam Bose,B,1,0,1,B,
-3,Anil Rao,R,0,0,0,,
+guest_id,name,family_id,confirmed,needs_access,prefers_warm,together_id,avoid_ids,warmth_priority,avoid_draught
+1,Ria Bose,B,1,1,1,B,3,high,1
+2,Sam Bose,B,1,0,1,B,,required,1
+3,Anil Rao,R,0,0,0,,,normal,0

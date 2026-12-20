@@ -1,0 +1,117 @@
+.organizer dialog.setup {
+  width: min(590px, 95vw);
+  border-radius: 20px;
+  color: #442333;
+  background: #fffdf8;
+  overflow-wrap: anywhere;
+}
+.setup progress {
+  width: 100%;
+  height: 9px;
+  accent-color: #792546;
+  margin: 10px 0 20px;
+}
+.setup p,
+.readiness {
+  line-height: 1.55;
+}
+.setup .actions,
+.bulk {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.setup .primary {
+  margin-left: auto;
+}
+.setup button,
+.readiness button,
+.bulk button {
+  min-height: 44px;
+}
+.setupStats,
+.readiness {
+  background: #f8ead5;
+  border-radius: 14px;
+  padding: 14px;
+}
+.readiness {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 12px 0;
+}
+.readiness.ready {
+  background: #e0f1e6;
+  color: #164f3d;
+}
+.setup .strategyCards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.floatAI {
+  position: fixed;
+  bottom: 22px;
+  right: 20px;
+  z-index: 45;
+  box-shadow: 0 5px 20px #42072030;
+  border-radius: 24px;
+  min-height: 46px;
+}
+@media (max-width: 950px) {
+  .floatAI {
+    display: none;
+  }
+  .setup .strategyCards {
+    grid-template-columns: 1fr;
+  }
+  .organizer dialog.setup {
+    padding: 16px;
+  }
+}
+@media print {
+  .floatAI,
+  .readiness {
+    display: none;
+  }
+}
+.proHeader .fileToggle {
+  display: flex;
+}
+.proHeader .fileActions:not(.visibleActions) {
+  display: none;
+}
+.proHeader {
+  flex-wrap: wrap;
+}
+.proHeader .fileActions {
+  width: 100%;
+  flex-wrap: wrap;
+}
+.capacities .sizeGrid {
+  grid-template-columns: repeat(auto-fit, minmax(151px, 1fr));
+}
+.sizeGrid small {
+  display: block;
+  font-size: 11px;
+  color: #705144;
+  letter-spacing: 0;
+}
+.setup .strategyCards button {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.setup summary {
+  cursor: pointer;
+  font-weight: 600;
+  min-height: 44px;
+  padding: 10px 0;
+  color: #691f3e;
+}
+.setup .strategyCards button[aria-pressed="true"] {
+  outline: 2px solid #76234a;
+  background: #fff6df;
+}

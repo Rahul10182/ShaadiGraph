@@ -1,6 +1,9 @@
 #!/bin/bash
 set -euo pipefail
 : "${REST_ID:?}" "${APP_ID:?}"
+if [[ -n "${VITE_POOL:-}${VITE_CLIENT:-}${VITE_ORGANIZER_API:-}" ]]; then
+  : "${VITE_POOL:?}" "${VITE_CLIENT:?}" "${VITE_ORGANIZER_API:?}"
+fi
 account=717279714450
 registry=$account.dkr.ecr.ap-south-1.amazonaws.com
 image=$registry/shaadigraph:$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT

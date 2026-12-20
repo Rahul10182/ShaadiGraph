@@ -1,0 +1,250 @@
+.fileToggle,
+.shortcuts {
+  display: none;
+}
+.guided,
+.tableJump {
+  display: flex;
+  align-items: end;
+  gap: 10px;
+  margin: 12px 0;
+  flex-wrap: wrap;
+}
+.guided {
+  background: #f9efe0;
+  border-radius: 14px;
+  padding: 14px;
+}
+.guided label {
+  display: grid;
+  gap: 6px;
+  flex: 1;
+  min-width: min(100%, 170px);
+  color: #62213c;
+  font-weight: 600;
+}
+.guided select,
+.tableJump select {
+  font: inherit;
+  font-weight: 400;
+  min-height: 44px;
+  color: #442732;
+  background: white;
+  border: 1px solid #d8beab;
+  border-radius: 9px;
+  padding: 8px;
+  max-width: 100%;
+}
+.guided button,
+.tableJump button {
+  min-height: 44px;
+}
+.tableJump {
+  flex-wrap: nowrap;
+  align-items: center;
+  margin-top: 0;
+  gap: 5px;
+}
+.tableJump select {
+  min-width: 0;
+  width: 100%;
+}
+.tableJump button {
+  font-size: 24px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 4px;
+}
+:focus-visible {
+  outline: 3px solid #176689;
+  outline-offset: 3px;
+}
+.eventStudio :is(.layout, aside, .invites, .review, .assistant) {
+  scroll-margin: 12px;
+}
+@media screen and (max-width: 950px) {
+  body:has(.eventStudio) {
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    scroll-padding-bottom: 90px;
+  }
+  html:has(.eventStudio) {
+    scroll-padding-bottom: 90px;
+  }
+  .shortcuts {
+    display: flex;
+    position: fixed;
+    z-index: 60;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    background: #fffdf9;
+    box-shadow: 0 -3px 18px #3511291f;
+    border-top: 1px solid #ead8c6;
+    justify-content: center;
+  }
+  .shortcuts button {
+    background: transparent;
+    flex: 1;
+    max-width: 140px;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    font-size: clamp(11px, 3vw, 14px);
+    color: #641937;
+    padding: 6px 0;
+    border: none;
+  }
+  .shortcuts button.primary {
+    background: #672040;
+    color: white;
+  }
+  .shortcuts svg {
+    height: 20px;
+    width: 20px;
+  }
+  .fileToggle {
+    display: flex;
+  }
+  header .fileActions:not(.visibleActions) {
+    display: none;
+  }
+  header:has(.fileActions) {
+    gap: 6px;
+  }
+  header .storage {
+    order: 2;
+    width: 100%;
+    font-size: 12px;
+  }
+  header .fileActions {
+    order: 3;
+  }
+  .eventStudio aside {
+    max-height: none;
+    overflow: visible;
+  }
+  .eventStudio .title {
+    gap: 12px;
+    padding: 14px;
+  }
+  .eventStudio .title h1 {
+    font-size: clamp(25px, 5vw, 35px);
+  }
+  .eventStudio .title .actions {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+  }
+  .eventStudio .title .actions button {
+    flex: auto;
+    justify-content: center;
+  }
+  .eventStudio .studioNav {
+    padding: 10px;
+    gap: 6px;
+  }
+  .eventStudio .studioNav button {
+    flex: auto;
+    justify-content: center;
+  }
+  .eventStudio .stats {
+    margin: 12px 0;
+  }
+  .eventStudio .stats article {
+    padding: 12px;
+  }
+  .eventStudio .grid,
+  .eventStudio .thermal .grid {
+    grid-template-columns: repeat(8, minmax(44px, 1fr));
+    gap: 8px 4px;
+  }
+  .eventStudio .hall {
+    min-width: 424px;
+  }
+  .eventStudio .grid button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .eventStudio .grid button:nth-child(n) {
+    transform: none;
+  }
+  .eventStudio .viewport {
+    overscroll-behavior: auto;
+  }
+  .eventStudio .guestLine .person {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .eventStudio .assistant {
+    padding: 12px;
+  }
+  .eventStudio .assistant .modes {
+    gap: 6px;
+  }
+  .eventStudio .assistant .modes button {
+    flex: auto;
+    justify-content: center;
+  }
+  dialog {
+    max-height: 90dvh;
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+}
+@media screen and (pointer: coarse), screen and (max-width: 950px) {
+  body button,
+  body summary,
+  body :is(input:not([type="checkbox"]), select) {
+    min-height: 44px;
+  }
+  body :is(input, select, textarea) {
+    font-size: 16px !important;
+    max-width: 100%;
+  }
+  body summary {
+    align-content: center;
+  }
+  body button {
+    touch-action: manipulation;
+  }
+  body input[type="checkbox"] {
+    width: 20px;
+    height: 20px;
+  }
+}
+@media screen and (max-width: 480px) {
+  .eventStudio .guided {
+    display: grid;
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+  .guided button {
+    justify-content: center;
+  }
+  .eventStudio .stats article {
+    font-size: 13px;
+  }
+  .eventStudio .stats article strong {
+    font-size: 21px;
+  }
+  .eventStudio .assistant form {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .eventStudio .assistant input {
+    min-width: 0;
+  }
+  .eventStudio .filters {
+    flex-wrap: wrap;
+  }
+  .eventStudio .review,
+  .eventStudio .review > div,
+  .eventStudio .review .actions {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    flex-wrap: wrap;
+  }
+}

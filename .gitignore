@@ -10,3 +10,6 @@ dist/
 samconfig.toml
 *.pem
 *.key
+cloud/build/
+cloud/build.*/
+.shaadi-events.sqlite*

@@ -2,3 +2,5 @@
 !handler.py
 !solver.py
 !requirements-cloud.txt
+
+!resolutions.py

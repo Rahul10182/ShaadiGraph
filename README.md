@@ -1,6 +1,27 @@
 # ShaadiGraph
 
-Plan a 400-seat winter wedding with a late family RSVP. The included chart uses fictional guests. Choose **Confirm all & preview** to see the minimal three moves, then accept or discard. Search by name or select a numbered table. Export before resetting, importing or reloading. Exported seating lists omit rule data.
+## Local mode selection
+
+Open the [mode selector](http://127.0.0.1:5173/) with the local Python solver and Vite running. Guest invitation links still open the guest page directly.
+
+- [Hackathon demo](http://127.0.0.1:5173/#demo) opens a fictional 40-table wedding with 396 seated guests. Select **Guided tour** to follow the four remaining guests from RSVP to seating. **Present** uses browser full screen when supported and hides extra controls. Choose **Reset demo** before presenting another scenario independently. Reset discards demo changes and temporary versions.
+- [Professional organizer](http://127.0.0.1:5173/#organizer) opens the wedding dashboard. Choose **Hackathon demo** directly from its header or **Switch mode** to return to the selector. Demo sessions cannot publish invitations or change organizer records.
+
+
+### Presenting the local demo
+
+| Key | Action |
+|---|---|
+| 1 | Seat the Malhotras together while minimizing moves |
+| 2 | Simulate a heater failure and prioritize warmth |
+| 3 | Block an occupied table’s wheelchair access and relocate guests |
+| 4 | Add a separation rule between two relatives |
+| B | Switch the map between before and after |
+| T / A | Start the guided tour from the original chart or open the assistant |
+| F / R | Toggle presentation mode or reset the sample |
+| ? / Escape | Show keyboard help or exit the active overlay |
+
+The summary describes the proposed arrangement while the map and seat counts switch between views. Select **Show guest changes** for individual moves. Under **Planning tools**, try **Test wheelchair shortage** to remove one more space than the venue can spare, then preview a recovery. Accept or discard the proposal before leaving the demo. The local solver must be running. No scenario sends invitations or edits an organizer wedding.
 
 ## Live demo
 
@@ -42,3 +63,109 @@ See [release instructions](ops/README.md) for the deployed demo.
 Select **Manage guests** to search by name, guest ID or family ID and filter by RSVP, access or warmth. Select a guest at a table to edit them directly. The directory supports 500 invitations with at most 400 seated. Preview each addition, edit or removal before accepting it. Seat-apart rules use comma-separated guest IDs in the editor and pipe-separated IDs in CSV. Removing a guest clears references to that ID. Click a table to inspect guests, or highlight warm, accessible or open tables.
 
 POST /api/guests takes the same plan as /api/solve plus a change object. Use action add with guest, update with id and guest, or remove with id. Powertools routes both requests to Lambda. Successful edits return the revised list and assignments together. The browser holds the accepted state. No guest database is used.
+
+## Local CSV regression tests
+
+With the local dashboard and Python solver running, run `npm --prefix frontend run test:csv` (Node 22+). The suite loads the production bundle in jsdom, submits all 27 files from demo-csv through React and the local API, and checks the resulting chart exports, error messages, RSVP previews and discard behavior. It rejects non-local API requests.
+
+## Day 3 local walkthrough
+
+Start both local servers. Choose guests lets you confirm one pending guest, a group or all matching invitations. Preview selected, switch between Before and After, and select a changed table to inspect arrivals and departures. Changes CSV contains the table changes. Export before or after saves the chart being viewed. Accept applies the proposed change even when viewing Before. Undo last change restores the previous accepted chart, including after CSV import.
+
+Guest CSV saves the accepted list with rules and pending invitations for reimport. Import solves afresh and may assign different table numbers. Export plan preserves the actual table numbers for printing. Unsaved changes are lost on reload. Saved plans remain in this browser profile until deleted or browser data is cleared.
+
+Run `RECORD_DEMO=1 npm --prefix frontend run test:csv` with local servers running to rebuild ShaadiGraph-backup.html. This offline replay uses seven snapshots from the local React test and fictional fixtures. Open the file directly to play, pause or skip steps.
+
+## Local venue tools
+
+- Select a table and use Lock to freeze its guest list, including its unfilled seats. Unlock before removing a seated guest or importing a new list.
+- Edit changes capacity (zero closes a table), accessible positions and winter zone. A preview shows the effect before applying it.
+- Move proposes a specific destination and keeps mandatory groups together. Moving to a full table may require a swap. Use Lock after accepting to protect the new assignments.
+- Plan checks lists split families, unmet warmth requests, locked tables and seats still available for new arrivals. Click a listed table to inspect it.
+- Saved plans creates named snapshots on this browser only. Anyone with access to the profile can read them. Keep demo data fictional. In the local hackathon demo, snapshots stay in memory and disappear on reset or exit.
+- Print opens the browser print dialog for the displayed chart. Only names, IDs and table numbers appear in the directory. The browser can save it as a PDF.
+
+## Local winter planning
+
+Use the guest editor or import optional CSV columns `warmth_priority` (normal, high, required) and `avoid_draught` (0 or 1). Set `prefers_warm` to 1 for high or required warmth. High priority gives discomfort four times the usual weight. Required warmth and draught avoidance are mandatory.
+
+Try a heater failure at Table 1 and preview each strategy. Minimum disruption prioritizes keeping seats, winter comfort minimizes weighted discomfort, and family mode minimizes extra tables per family. Balanced charges two points per move and three per extra family table plus discomfort. The heatmap estimates temperature from zones and adjacent tables. The solver uses zones directly. Select **Why?** to check a guest's assignment.
+
+For some impossible plans the app checks possible changes to locks or groups and offers up to two feasible previews. Review changes before accepting. The search is limited and may miss other fixes.
+
+## Interactive seating studio
+
+Drag a guest from the side panel onto a table. Green destinations pass preliminary capacity, access, warmth and lock checks. The solver can move other guests and checks all rules before showing the preview. Red destinations are blocked. The Move form supports keyboard and touch. Use Replay moves to see initials travel between tables, or enable reduced motion in your system to suppress the animation. Zoom and drag empty space to pan. Escape closes the expanded map.
+
+Use Compare strategies on a saved chart or an active preview to run four solves on the same input, including any pinned move. Select a card to preview its assignments. The comparison is unavailable for a pending replacement import. Zone occupancy bars filter the map. Satisfaction estimates winter comfort (35%), family pairs seated together (30%), unchanged seats (20%) and avoiding draughts for optional warmth requests (15%). This last factor gives sheltered indoor seats partial credit even when warm tables run out. The score excludes unavailable factors and rescales the rest. It summarizes outcomes independently of the selected solver objective.
+
+Auto-resolve starts off. Enabling it permits immediate application of a solver-verified single unlock for a conflicting RSVP, table edit, move or optimization. Undo reverses the entire change. It never automatically splits groups or changes guest rules. Other conflicts still need review. Scenario history holds the previous eight charts in memory and clears on reset or reload. Use named saved plans for longer storage.
+
+## Shaadi Assistant (local only)
+
+Open **Ask AI** from a wedding card or the seating studio at http://127.0.0.1:5173/. The panel is available on loopback hosts with no external API base configured. The local Vite proxy sends plans to the Python solver on 127.0.0.1. Chat stays in browser memory. Clear chat, reset the demo or reload to remove the messages.
+
+Try these on the demo chart, discarding a preview before trying another change.
+
+- “Where is #6?” followed by “Unko table 2 pe bithao”
+- “#६ को टेबल २ पर बैठाओ”
+- “Malhotra family ke 4 aur log aa rahe hain”
+- “Table 1 ka heater band ho gaya”
+- “स्कोर कम क्यों है?”
+- “Suggest improvements”, “Keep families together” or “ठंड कम करो”
+
+A small supervised nearest-neighbour classifier matches word and character features against English, Hindi and Hinglish examples. Explicit checks extract IDs, table numbers and pending parties. Use an exact name as entered or a #ID. The assistant cannot infer relatives, ages or unstated needs. It supports focused commands and one-guest follow-ups. Replies use templates. Some solver messages and strategy labels stay in English.
+
+Recommendations use the classified goal to rank four local solver runs against keeping the current chart. They compare family splits, moves, comfort or overall satisfaction, with satisfaction and stability as tie-breakers. Each comparison uses the current saved seats as its baseline. A warm-seat request makes the warm zone mandatory in the preview. Heater simulations change the table zone. Assistant changes always need acceptance, even with auto-unlock enabled. Seating commands work independently of the generative coach and require no cloud credentials.
+
+Run `cd frontend && node language-test.mjs` with Node 22.18+ for classifier checks. With both local servers running, `npm run test:csv` from frontend also tests assistant UI flows, solver failure, undo, strategy previews and CSV cases.
+
+
+## Organizer dashboard
+
+Open **Professional organizer** at [My weddings](http://127.0.0.1:5173/#organizer) in the same browser profile. Choose **New wedding**. Upload a CSV or choose **Add guests later**. Enter the wedding name, date and location. Review the suggested layout or enter the actual venue limits (up to 100 tables with 1–50 seats each, up to 500 invitations).
+
+Suggestions estimate the space families need and account for pending invitations when calculating total capacity. Warm and accessible spaces are based on confirmed guests. Verify that the physical venue can support the proposed arrangement. Changing seats per table updates the suggestion. Choose **Use suggestions** to apply it.
+
+**Generate best seating plan** compares four strategies. The highest satisfaction score wins, with fewer moves and then fewer extra family tables breaking ties. A saved plan also competes when reoptimizing. Time-limited solver results can be feasible without being proven optimal. Expand **Compare all strategies** to select another plan. Only **Create wedding** saves the new wedding.
+
+In an existing wedding, choose **Venue settings** and expand **Bulk warmth and wheelchair spaces**. Apply edits to a range and preview the changes. **Preview heating** proposes warm zones at unlocked tables with unmet requests. Check the proposed tables before accepting.
+
+Use **Table capacities** to resize unlocked tables individually or in bulk. Preview and accept the new seating, then check accessible positions separately. Check the initial zone and wheelchair settings against the actual venue. Use **Manage guests** or **Import CSV**, review the proposed seating chart and accept it. Import replaces the guest list. Find satisfaction details, strategies and named versions under **Planning tools**.
+
+Each wedding has a separate browser storage key and separate named versions. Accepted plans autosave. Drafts, undo and chat are temporary. Archive and restore keep the data. **Hackathon demo** opens the sample wedding and resets when closed. Previous legacy demo snapshots stay in browser storage and are isolated from the new demo. Clearing site data removes saved weddings. Anyone with access to the same browser profile can see guest details. Export guest and seating CSVs for copies. These CSVs do not capture every venue setting.
+
+### Local generative planning coach
+
+Use **Ask AI → Planning coach** in the local Vite dev server. The first request compiles frontend/advisor.swift in a temporary directory. It needs Swift and an available Apple Foundation Models system language model. The browser supplies the question and aggregate counts to the local server. The Swift model receives the question and qualitative planning conditions. Guest names are excluded unless you type them in your question. The app shows exact counts alongside generated advice. The coach cannot change assignments. For validated changes, switch to **Seating commands**. The coach is unavailable on static builds and unsupported devices.
+
+## Account-based cloud build
+
+See [cloud deployment and migration](cloud/README.md) for the separate AWS configuration, cost controls and tests. The local and cloud apps do not share a browser database. Use Backup to transfer selected weddings.
+
+## Guided optimization and small screens
+
+In **Ask AI → Seating commands**, choose a planning goal and how many existing guests can move, then select **Find best plan**. The starting limit is three. The limit counts each returning guest who changes tables, including individual group members. New arrivals do not count. The assistant also accepts requests such as “Improve warmth with at most 3 moves”. Limits apply to that recommendation and its strategy comparison. Other edits start a new request. Warmth comparisons use the weighted discomfort before rounding for display.
+
+On small screens, use the bottom shortcuts for the map, guest lookup, assistant and pending RSVPs or review. File tools opens import, export and print. Search by name, family or exact #ID. Use the table selector and adjacent arrows to browse without dragging. The map scrolls horizontally when needed to preserve the physical table layout.
+
+## Invitations and wedding-day operations
+
+Open a saved wedding, add guests and accept the seating preview. Expand **Invitations, team & check-in** and choose **Prepare invitations**. Local links use the development server and SQLite. They work on this computer only. The hosted version needs the updated organizer stack and frontend together. Use fictional data during development.
+
+- **Invitations** offers one wedding URL plus a private code for each guest, or a personal link with the code included. WhatsApp opens a message for manual sending. The guest responds on the invitation page and can refresh their assigned table. No WhatsApp webhook processes chat replies.
+- **Arrivals** supports a QR scan or typed guest code. Refresh arrivals and choose **Preview RSVP changes** to review new attendance with the solver. Accept the preview to update seats. Guests without an assigned table and guests who declined cannot check in.
+- **Team** creates revocable links. Viewers see names, tables, replies and arrivals. Reception can also check guests in. Coordinators can additionally record replies. Only the organizer manages seating and grants. Anyone holding a link has that access. Keep personal links, entry QRs and team links private. Use **Replace code** or **Revoke** if shared incorrectly. Archiving a synced wedding disables online access. Publication lasts 90 days from the last publication or sync. Previously downloaded copies can remain on devices.
+- **Design seating layout** moves or swaps tables on an eight-column grid. Leave empty cells for paths. Sensor readings update the heatmap. Review the venue zones manually before optimizing.
+- **Wedding calendar & reminders** exports an all-day event with a one-day reminder. Import it into a calendar that supports alarms. Voice input uses the browser speech service with microphone permission. Review the transcript before submitting.
+- **Install app** uses the production build on HTTPS or localhost. Load it online first. The app caches static resources. Previously opened personal invitations can queue replies and retry on reconnect with that invitation open. Signed-in organizers can queue edits in an existing session. Keep the same browser storage and reconnect to finish syncing. If versions conflict, review changes before saving. New sign-ins, solving, team check-in and cloud advice need connectivity. Avoid shared devices for private data.
+
+### Linux temperature bridge
+
+In **Sensors**, create access for one table. Save **Copy sample JSON** outside the repository in a file readable only by the sensor account. Copy the endpoint shown in the panel. With a DS18B20 connected to a Linux device and 1-Wire enabled, run the following command using your actual device path and endpoint.
+
+```sh
+python3 ops/temperature_bridge.py "$ENDPOINT" /sys/bus/w1/devices/28-DEVICE_ID/w1_slave < "$HOME/.shaadi-sensor.json"
+```
+
+Schedule the command every five minutes while the event is running. Readings older than 15 minutes give way to estimates. Revoke sensor access after the event.

@@ -1,0 +1,207 @@
+.modePicker {
+  max-width: 990px;
+  margin: clamp(22px, 6vh, 90px) auto;
+  text-align: center;
+  padding: 0 18px 32px;
+}
+.modePicker > h2 {
+  justify-content: center;
+}
+.modePicker h1 {
+  font-size: clamp(34px, 5vw, 56px);
+  margin: 22px 0 0;
+}
+.modePicker p {
+  font-size: 16px;
+  line-height: 1.55;
+}
+.modeCards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+  margin-top: 32px;
+  text-align: left;
+}
+.modeCards section {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  padding: clamp(22px, 3vw, 38px);
+  background: #fffdf8;
+  border: 1px solid #e5d6c6;
+  border-radius: 22px;
+  box-shadow: 0 8px 30px #42112709;
+}
+.modeCards section:first-child {
+  background: linear-gradient(135deg, #48142d, #842f50);
+  color: #fff9ef;
+}
+.modeCards h2 {
+  font-size: clamp(24px, 3vw, 31px);
+  margin-top: 10px;
+}
+.modeCards section:first-child h2 {
+  color: #fff9ef;
+}
+.modeCards section:first-child small {
+  color: #ffe0a5;
+}
+.modeCards button {
+  margin-top: auto;
+  justify-content: space-between;
+  width: 100%;
+  padding: 14px 18px;
+  font-size: 16px;
+}
+.modeCards section:first-child button {
+  background: #ffdfa6;
+  color: #48142d;
+  border-color: transparent;
+}
+.modeCards span {
+  font-size: 13px;
+  margin-top: 12px;
+}
+.miniHall,
+.modeCalendar {
+  height: 74px;
+  margin-bottom: 24px;
+}
+.modeCalendar {
+  width: 74px;
+  color: #8d3a50;
+  stroke-width: 1.25;
+}
+.miniHall {
+  display: grid;
+  grid-template-columns: repeat(8, 10px);
+  gap: 6px;
+  align-content: center;
+}
+.miniHall i {
+  height: 10px;
+  border-radius: 50%;
+  background: #f5e7cc;
+}
+.miniHall i:nth-child(-n + 12) {
+  background: #ffb348;
+}
+.miniHall i:nth-child(n + 33) {
+  background: #91cfdb;
+}
+.demoGuide {
+  border-radius: 18px;
+  border: 1px solid #e2cdb6;
+  background: #fffdf9;
+  overflow: hidden;
+  margin: 16px 0;
+}
+.demoStory,
+.demoRules,
+.demoResults,
+.demoStory .actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.demoStory,
+.demoRules,
+.demoResults {
+  padding: 16px 20px;
+}
+.demoStory {
+  justify-content: space-between;
+  background: #551833;
+  color: #fff9ef;
+}
+.demoStory small {
+  color: #ffdc9a;
+}
+.demoStory h2 {
+  margin: 5px 0;
+  color: white;
+}
+.demoStory p {
+  margin: 0;
+  line-height: 1.5;
+}
+.demoStory .primary {
+  color: #471329;
+  background: #ffdc9a;
+  border-color: transparent;
+}
+.demoRules button {
+  min-height: 44px;
+  justify-content: center;
+  flex: auto;
+}
+.demoRules svg {
+  width: 17px;
+}
+.demoResults {
+  border-top: 1px solid #eadbca;
+  background: #fbf1e2;
+  gap: 10px 24px;
+}
+.demoResults b {
+  font-size: 16px;
+  margin-left: 5px;
+  color: #621c35;
+}
+@media (max-width: 720px) {
+  .modeCards {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+  .modeCards section {
+    padding: 18px;
+  }
+  .miniHall,
+  .modeCalendar {
+    display: none;
+  }
+  .modeCards p,
+  .modePicker > p {
+    font-size: 14px;
+    margin: 8px 0 12px;
+  }
+  .demoStory,
+  .demoRules,
+  .demoResults {
+    padding: 12px;
+  }
+  .demoStory .actions {
+    width: 100%;
+  }
+  .demoStory button {
+    flex: auto;
+    justify-content: center;
+    min-height: 44px;
+  }
+  .demoResults {
+    font-size: 13px;
+    gap: 6px 12px;
+  }
+}
+@media print {
+  .demoGuide {
+    display: none;
+  }
+}
+.demoStory button:not(.primary) {
+  color: #551833;
+}
+.organizer header {
+  flex-wrap: wrap;
+}
+@media (max-width: 540px) {
+  .organizer header h2 {
+    width: 100%;
+  }
+  .organizer header button {
+    flex: 1;
+  }
+}

@@ -79,3 +79,52 @@ def test_edit_rejection():
     guest=dict(sample()['guests'][0],avoid=['2'])
     assert guest_request(dict(action='update',id='1',guest=guest))['status']=='infeasible'
     assert guest_request(dict(action='add',guest=guest))['status']=='invalid'
+
+def test_forced_move_and_locks():
+    d=sample()
+    d['tables'][0]['locked']=True
+    d['move']={'id':'6','table':'2'}
+    assert solve(d)['status']=='infeasible'
+    d['tables'][0]['locked']=False
+    a=solve(d)['assignments']
+    assert a['6']=='2' and sum(d['previousAssignments'][i]!=t for i,t in a.items())==1
+    d['move']={'id':'1','table':'2'}
+    assert 'accessible' in solve(d)['issues'][0]
+
+def test_frozen_table():
+    d=sample()
+    d['tables'][0]['locked']=True
+    d['guests'][5]['confirmed']=False
+    assert 'Unlock' in solve(d)['issues'][0]
+    d['guests'][5]['confirmed']=True
+    d['guests'][-1]['confirmed']=True
+    a=solve(d)['assignments']
+    assert {i for i,t in a.items() if t=='1'}=={str(i) for i in range(1,10)}
+
+def test_reduced_capacity_and_group_move():
+    d=sample()
+    d['tables'][0]['capacity']=8
+    a=solve(d)['assignments']
+    assert list(a.values()).count('1')<=8
+    d=sample()
+    d['move']={'id':'10','table':'3'}
+    a=solve(d)['assignments']
+    assert all(a[str(i)]=='3' for i in range(10,15))
+
+
+def test_variable_tables():
+    from handler import validate_request
+    from collections import Counter
+    for sizes in [[4]*40,[4]*100,[2,4,6,8,12,16,20]]:
+        tables=[dict(id=str(i+1),capacity=c,slots=0,zone='Indoor') for i,c in enumerate(sizes)]
+        guests=[dict(id=str(i),name='Guest',family='',group='',avoid=[],confirmed=True,warm=False,access=False) for i in range(sum(sizes))]
+        data=dict(tables=tables,guests=guests)
+        validate_request(data)
+        assert Counter(solve(data)['assignments'].values())=={t['id']:t['capacity'] for t in tables}
+    for g in guests[:12]:
+        g.update(group='family',access=True,warm=True,priority='required')
+    tables[4].update(slots=12,zone='Warm')
+    guests[12]['avoid']=['0']
+    assigned=solve(data)['assignments']
+    assert all(assigned[str(i)]=='5' for i in range(12))
+    assert assigned['12']!='5'

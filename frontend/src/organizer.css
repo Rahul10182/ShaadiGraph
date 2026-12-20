@@ -1,0 +1,255 @@
+[hidden] {
+  display: none !important;
+}
+.organizer main {
+  max-width: 1120px;
+}
+.organizer header span,
+.eventDate,
+.weddings p,
+.studioNav,
+.directory {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.organizer header span {
+  margin-left: auto;
+  font-size: 13px;
+  color: #735649;
+}
+.organizer svg,
+.studioNav svg {
+  width: 18px;
+  height: 18px;
+}
+.organizer header h2 svg,
+.emptyEvents svg,
+.counts svg {
+  width: 30px;
+  height: 30px;
+}
+.welcome {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  background: linear-gradient(115deg, #45132c, #792546 70%, #581733);
+  padding: 40px;
+  color: #fff9ef;
+}
+.welcome h1 {
+  color: white;
+  font-size: clamp(32px, 5vw, 56px);
+  margin-top: 8px;
+}
+.welcome small {
+  color: #f5cc8e;
+}
+.welcome p {
+  max-width: 65%;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.welcome .primary {
+  background: #ffe1a7;
+  color: #481227;
+  border: 0;
+  padding: 13px 18px;
+  margin-top: 22px;
+}
+.petals {
+  position: absolute;
+  right: 3%;
+  top: 50%;
+  height: 360px;
+  width: 360px;
+  transform: translateY(-50%);
+  z-index: -1;
+  opacity: 0.58;
+  border: 4px double #e9b46b;
+  border-radius: 50%;
+}
+.petals i {
+  position: absolute;
+  inset: 3% 40% 50%;
+  transform-origin: 50% bottom;
+  border: 4px double #edc382;
+  border-radius: 95% 0 95% 0;
+}
+.counts,
+.weddings {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin: 20px 0;
+}
+.counts article,
+.weddings section,
+.emptyEvents {
+  background: #fffefa;
+  border: 1px solid #eadbca;
+  border-radius: 18px;
+  padding: 22px;
+}
+.counts strong {
+  display: block;
+  font-size: 28px;
+}
+.counts svg {
+  color: #9f6632;
+}
+.directory {
+  justify-content: space-between;
+  margin: 28px 0 12px;
+  flex-wrap: wrap;
+}
+.directory .search {
+  margin: 0;
+  max-width: 100%;
+}
+.directory input {
+  min-width: 0;
+}
+.directory [aria-pressed="true"],
+.modes [aria-pressed="true"] {
+  background: #64203b;
+  color: white;
+}
+.weddings {
+  grid-template-columns: repeat(auto-fit, minmax(min(390px, 100%), 1fr));
+}
+.weddings section {
+  border-top: 4px solid #ca8a46;
+  overflow-wrap: anywhere;
+}
+.weddings section:nth-child(even) {
+  border-color: #c6dad1;
+  border-top-color: #34725f;
+}
+.eventDate button {
+  margin-left: auto;
+}
+.weddings h2 {
+  margin: 16px 0;
+  font-size: 28px;
+}
+.weddings progress {
+  width: 100%;
+  accent-color: #762344;
+  height: 12px;
+}
+.weddings b {
+  display: block;
+  color: #31604e;
+  margin: 16px 0;
+}
+.weddings .actions,
+.studioNav,
+.modes {
+  flex-wrap: wrap;
+}
+.emptyEvents {
+  text-align: center;
+  border-style: dashed;
+  padding: 32px;
+}
+.emptyEvents h2,
+.emptyEvents button {
+  justify-content: center;
+  margin: 10px auto;
+}
+.emptyEvents > svg {
+  color: #bb8046;
+}
+.organizer dialog {
+  width: min(460px, 94vw);
+  padding: 25px;
+  border: none;
+  max-height: 92dvh;
+}
+.organizer dialog label {
+  display: grid;
+  gap: 6px;
+  margin: 15px 0;
+}
+.organizer dialog input {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #d5c7b4;
+  border-radius: 8px;
+}
+.studioNav,
+.starter {
+  background: #fffcf5;
+  padding: 14px 18px;
+  border: 1px solid #ebd8c3;
+  border-radius: 14px;
+  margin-top: 12px;
+}
+.studioNav b {
+  margin-right: auto;
+}
+.homeLink {
+  color: #651833;
+  font-weight: bold;
+}
+.storage {
+  font-size: 13px;
+}
+.modes {
+  margin: 16px 0;
+}
+.assistant [role="log"] p {
+  white-space: pre-line;
+}
+.title > div {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 720px) {
+  .counts {
+    gap: 6px;
+  }
+  .counts article {
+    padding: 10px;
+    font-size: 12px;
+    align-items: start;
+  }
+  .counts strong {
+    font-size: 22px;
+  }
+  .counts svg,
+  .organizer header span {
+    display: none;
+  }
+  .welcome {
+    padding: 24px;
+  }
+  .petals {
+    right: -220px;
+    opacity: 0.25;
+  }
+  .welcome p {
+    max-width: 90%;
+  }
+  .weddings section {
+    padding: 15px;
+  }
+  .studioNav b {
+    width: 100%;
+  }
+  .organizer header h2 {
+    font-size: 18px;
+  }
+  .organizer dialog input {
+    min-width: 0;
+  }
+}
+.login{max-width:470px;margin:8vh auto;padding:26px}
+.login label,.login input{display:block;width:100%;margin:10px 0}
+.login input{border:1px solid #dcc6b3;border-radius:10px;padding:12px}
+.login .actions,.accountBar{flex-wrap:wrap}
+.accountBar{display:flex;align-items:center;justify-content:flex-end;gap:10px;padding:6px 5%;background:#551934;color:white}
+.accountBar button{color:#551934}
+@media print{.accountBar{display:none}}

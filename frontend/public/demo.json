@@ -10,7 +10,9 @@
       "access": true,
       "avoid": [
         "10"
-      ]
+      ],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "2",
@@ -60,7 +62,8 @@
       "group": "",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "high"
     },
     {
       "id": "7",
@@ -100,7 +103,9 @@
       "group": "2",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "required",
+      "avoidDraft": true
     },
     {
       "id": "11",
@@ -190,7 +195,9 @@
       "group": "4",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "20",
@@ -280,7 +287,9 @@
       "group": "6",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "29",
@@ -370,7 +379,9 @@
       "group": "8",
       "warm": true,
       "access": true,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "38",
@@ -470,7 +481,9 @@
       "group": "10",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "required",
+      "avoidDraft": true
     },
     {
       "id": "48",
@@ -570,7 +583,9 @@
       "group": "12",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "58",
@@ -670,7 +685,9 @@
       "group": "14",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "68",
@@ -770,7 +787,9 @@
       "group": "16",
       "warm": true,
       "access": true,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "78",
@@ -870,7 +889,9 @@
       "group": "18",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "88",
@@ -970,7 +991,9 @@
       "group": "20",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "98",
@@ -1070,7 +1093,9 @@
       "group": "22",
       "warm": true,
       "access": false,
-      "avoid": []
+      "avoid": [],
+      "priority": "high",
+      "avoidDraft": true
     },
     {
       "id": "108",

@@ -14,6 +14,10 @@ for k in range(40):
         guests.append(dict(id=i, name=names[(f//20)*5+j%5]+' '+families[f%20],
                            confirmed=True, family=group, group=group, warm=k<12,
                            access=k%4==0 and j==0, avoid=['10'] if i=='1' else []))
+        if k < 12 and j == 0:
+            guests[-1].update(priority='required' if k in (1, 5) else 'high', avoidDraft=True)
+        if k == 0 and j == 5:
+            guests[-1].update(priority='high')
         previous[i]=t
 for name in ['Riya','Vikram','Arya','Leela']:
     guests.append(dict(id=str(len(guests)+1),name=name+' Malhotra',family='M',group='M',
