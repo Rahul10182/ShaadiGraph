@@ -1,5 +1,34 @@
 # ShaadiGraph
 
+A winter wedding seating planner for organizers who need to accommodate late arrivals without reshuffling the whole room.
+
+## Live demo
+
+[Open ShaadiGraph](https://main.d383l3a6vhjj71.amplifyapp.com). Use fictional data only. The public demo sends guest lists to the Mumbai API for processing. It does not require sign-in.
+
+Amplify serves the frontend. API Gateway routes POST requests to a Lambda container built with OR-Tools and AWS Lambda Powertools. GitHub Actions publishes releases using short-lived role credentials.
+
+## Try it in one minute
+
+1. Choose **Seat the family**. The Malhotras need four warm seats together, but the four open seats are scattered across the venue.
+2. Compare **Before** and **After** and choose **Replay moves**. In the verified 40-table demo, all 400 guests are seated, 393 of 396 original assignments stay put and all 120 warmth requests are met.
+3. Open **Show guest changes** to review the three moves and four arrivals. Choose **Accept** to apply the plan.
+4. Choose **Reset demo** and try a heater failure, a blocked wheelchair aisle or two relatives who need separate tables. Each preview can be discarded.
+
+## Architecture
+
+```text
+React + TypeScript on AWS Amplify
+              ↓ HTTPS
+Amazon API Gateway → AWS Lambda (Python + Powertools) → OR-Tools CP-SAT
+              ↑                ↓
+              └── proposed assignments and seating metrics
+```
+
+The solver checks capacity, wheelchair spaces and seating rules. It can prioritize warmth or minimize changes to a plan. When heating is limited, the preview reports unmet preferences so the organizer can decide what to do.
+
+The public site runs the hackathon demo. The sections below also cover local organizer features. For a quick start, see [local setup](#local-setup) or [deployment](ops/README.md).
+
 ## Local mode selection
 
 Open the [mode selector](http://127.0.0.1:5173/) with the local Python solver and Vite running. Guest invitation links still open the guest page directly.
@@ -22,12 +51,6 @@ Open the [mode selector](http://127.0.0.1:5173/) with the local Python solver an
 | ? / Escape | Show keyboard help or exit the active overlay |
 
 The summary describes the proposed arrangement while the map and seat counts switch between views. Select **Show guest changes** for individual moves. Under **Planning tools**, try **Test wheelchair shortage** to remove one more space than the venue can spare, then preview a recovery. Accept or discard the proposal before leaving the demo. The local solver must be running. No scenario sends invitations or edits an organizer wedding.
-
-## Live demo
-
-[Open ShaadiGraph](https://main.d383l3a6vhjj71.amplifyapp.com). Use fictional data only. The public demo sends guest lists to the Mumbai API for processing. It does not require sign-in.
-
-Amplify serves the frontend. API Gateway routes POST requests to a Lambda container built with OR-Tools and AWS Lambda Powertools. GitHub Actions publishes releases using short-lived role credentials.
 
 ## Local setup
 
@@ -66,7 +89,7 @@ POST /api/guests takes the same plan as /api/solve plus a change object. Use act
 
 ## Local CSV regression tests
 
-With the local dashboard and Python solver running, run `npm --prefix frontend run test:csv` (Node 22+). The suite loads the production bundle in jsdom, submits all 27 files from demo-csv through React and the local API, and checks the resulting chart exports, error messages, RSVP previews and discard behavior. It rejects non-local API requests.
+The full 27-file demo-csv fixture directory is local and is not bundled in this repository. With the local dashboard and Python solver running, run `npm --prefix frontend run test:csv` (Node 22+). The suite loads the production bundle in jsdom, submits all 27 files from demo-csv through React and the local API, and checks the resulting chart exports, error messages, RSVP previews and discard behavior. It rejects non-local API requests.
 
 ## Day 3 local walkthrough
 
@@ -139,10 +162,6 @@ Each wedding has a separate browser storage key and separate named versions. Acc
 
 Use **Ask AI → Planning coach** in the local Vite dev server. The first request compiles frontend/advisor.swift in a temporary directory. It needs Swift and an available Apple Foundation Models system language model. The browser supplies the question and aggregate counts to the local server. The Swift model receives the question and qualitative planning conditions. Guest names are excluded unless you type them in your question. The app shows exact counts alongside generated advice. The coach cannot change assignments. For validated changes, switch to **Seating commands**. The coach is unavailable on static builds and unsupported devices.
 
-## Account-based cloud build
-
-See [cloud deployment and migration](cloud/README.md) for the separate AWS configuration, cost controls and tests. The local and cloud apps do not share a browser database. Use Backup to transfer selected weddings.
-
 ## Guided optimization and small screens
 
 In **Ask AI → Seating commands**, choose a planning goal and how many existing guests can move, then select **Find best plan**. The starting limit is three. The limit counts each returning guest who changes tables, including individual group members. New arrivals do not count. The assistant also accepts requests such as “Improve warmth with at most 3 moves”. Limits apply to that recommendation and its strategy comparison. Other edits start a new request. Warmth comparisons use the weighted discomfort before rounding for display.
@@ -159,13 +178,3 @@ Open a saved wedding, add guests and accept the seating preview. Expand **Invita
 - **Design seating layout** moves or swaps tables on an eight-column grid. Leave empty cells for paths. Sensor readings update the heatmap. Review the venue zones manually before optimizing.
 - **Wedding calendar & reminders** exports an all-day event with a one-day reminder. Import it into a calendar that supports alarms. Voice input uses the browser speech service with microphone permission. Review the transcript before submitting.
 - **Install app** uses the production build on HTTPS or localhost. Load it online first. The app caches static resources. Previously opened personal invitations can queue replies and retry on reconnect with that invitation open. Signed-in organizers can queue edits in an existing session. Keep the same browser storage and reconnect to finish syncing. If versions conflict, review changes before saving. New sign-ins, solving, team check-in and cloud advice need connectivity. Avoid shared devices for private data.
-
-### Linux temperature bridge
-
-In **Sensors**, create access for one table. Save **Copy sample JSON** outside the repository in a file readable only by the sensor account. Copy the endpoint shown in the panel. With a DS18B20 connected to a Linux device and 1-Wire enabled, run the following command using your actual device path and endpoint.
-
-```sh
-python3 ops/temperature_bridge.py "$ENDPOINT" /sys/bus/w1/devices/28-DEVICE_ID/w1_slave < "$HOME/.shaadi-sensor.json"
-```
-
-Schedule the command every five minutes while the event is running. Readings older than 15 minutes give way to estimates. Revoke sensor access after the event.
